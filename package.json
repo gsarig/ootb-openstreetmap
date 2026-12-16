@@ -24,7 +24,7 @@
 		"@wordpress/block-editor": "^18.1.0",
 		"@wordpress/scripts": "^36.1.0",
 		"leaflet.markercluster": "^1.5.3",
-		"vite": "^8.3.4",
+		"vite": "^8.4.4",
 		"vitest": "^5.0.5"
 	},
 	"overrides": {

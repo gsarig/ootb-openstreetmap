@@ -213,6 +213,7 @@ class QueryCustomFieldsSnapshotTest extends WP_UnitTestCase {
 	 *
 	 * - Post IDs are replaced with 0.
 	 * - Permalink query strings (?p=N) are replaced with ?p=0.
+	 * - Image tags always end in " />", because wp_kses() drops the slash from WordPress 7.2 on.
 	 *
 	 * @param string $json Raw JSON string from Query::get_markers().
 	 * @return string Normalised JSON.
@@ -230,6 +231,7 @@ class QueryCustomFieldsSnapshotTest extends WP_UnitTestCase {
 			}
 			if ( isset( $marker['text'] ) && is_string( $marker['text'] ) ) {
 				$marker['text'] = preg_replace( '/\?p=\d+/', '?p=0', $marker['text'] ) ?? $marker['text'];
+				$marker['text'] = preg_replace( '/(<img\b[^>]*?)\s*\/?>/', '$1 />', $marker['text'] ) ?? $marker['text'];
 			}
 		}
 		unset( $marker );

@@ -20,6 +20,12 @@ elif [[ "$WP_VERSION" =~ ^[0-9]+\.[0-9]+$ ]]; then
   [[ -n "$RESOLVED" ]] && WP_VERSION="$RESOLVED"
 fi
 
+# wordpress-develop tags the first release of a branch X.Y.0, while the API and the core tarball call it X.Y
+WP_DEVELOP_TAG="$WP_VERSION"
+if [[ "$WP_DEVELOP_TAG" =~ ^[0-9]+\.[0-9]+$ ]]; then
+  WP_DEVELOP_TAG="${WP_DEVELOP_TAG}.0"
+fi
+
 download() {
   if command -v curl &> /dev/null; then curl -sL "$1" > "$2"
   else wget -nv -O "$2" "$1"; fi
@@ -34,17 +40,17 @@ fi
 if [ ! -d "$WP_TESTS_DIR/includes" ]; then
   mkdir -p "$WP_TESTS_DIR"
   ARCHIVE="/tmp/wordpress-develop-${WP_VERSION}.tar.gz"
-  download "https://github.com/WordPress/wordpress-develop/archive/refs/tags/${WP_VERSION}.tar.gz" "$ARCHIVE"
+  download "https://github.com/WordPress/wordpress-develop/archive/refs/tags/${WP_DEVELOP_TAG}.tar.gz" "$ARCHIVE"
   tar -zxf "$ARCHIVE" -C "$WP_TESTS_DIR" --strip-components=3 \
-    "wordpress-develop-${WP_VERSION}/tests/phpunit/includes"
+    "wordpress-develop-${WP_DEVELOP_TAG}/tests/phpunit/includes"
   tar -zxf "$ARCHIVE" -C "$WP_TESTS_DIR" --strip-components=3 \
-    "wordpress-develop-${WP_VERSION}/tests/phpunit/data"
+    "wordpress-develop-${WP_DEVELOP_TAG}/tests/phpunit/data"
   rm -f "$ARCHIVE"
 fi
 
 if [ ! -f "$WP_TESTS_DIR/wp-tests-config.php" ]; then
   download \
-    "https://raw.githubusercontent.com/WordPress/wordpress-develop/${WP_VERSION}/wp-tests-config-sample.php" \
+    "https://raw.githubusercontent.com/WordPress/wordpress-develop/${WP_DEVELOP_TAG}/wp-tests-config-sample.php" \
     "${WP_TESTS_DIR}/wp-tests-config.php"
   sed -i "s|dirname( __FILE__ ) . '/src/'|'${WP_CORE_DIR}/'|" "${WP_TESTS_DIR}/wp-tests-config.php"
   sed -i "s|youremptytestdbnamehere|${DB_NAME}|"              "${WP_TESTS_DIR}/wp-tests-config.php"

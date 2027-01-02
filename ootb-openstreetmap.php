@@ -23,7 +23,7 @@ const OOTB_BLOCK_NAME     = 'ootb/openstreetmap';
 const OOTB_VERSION        = '2.13.1';
 const OOTB_SCRIPT_VERSION = [
 	'leaflet'                  => '1.9.4',
-	'leaflet-gesture-handling' => '1.4.4',
+	'leaflet-gesture-handling' => '1.6.3',
 ];
 const OOTB_PLUGIN_INC     = OOTB_PLUGIN_PATH . 'includes/';
 

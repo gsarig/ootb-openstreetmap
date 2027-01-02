@@ -40,7 +40,7 @@
 		}
 	},
 	"dependencies": {
-		"@raruto/leaflet-gesture-handling": "^1.4.4",
+		"@raruto/leaflet-gesture-handling": "^1.6.3",
 		"leaflet": "^1.9.4",
 		"react-device-detect": "^2.2.3",
 		"react-leaflet": "^4.2.1"

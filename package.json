@@ -1,6 +1,6 @@
 {
 	"name": "ootb-openstreetmap",
-	"version": "2.13.1",
+	"version": "2.13.2",
 	"engines": {
 		"node": ">=24.15.0"
 	},
@@ -20,15 +20,15 @@
 		"postinstall": "cp -r ./node_modules/@raruto/leaflet-gesture-handling/dist/* ./assets/vendor/leaflet-gesture-handling && cp -r ./node_modules/leaflet/dist/* ./assets/vendor/leaflet && cp ./node_modules/leaflet.markercluster/dist/leaflet.markercluster.js ./assets/vendor/leaflet-markercluster/ && cp ./node_modules/leaflet.markercluster/dist/MarkerCluster.css ./assets/vendor/leaflet-markercluster/ && cp ./node_modules/leaflet.markercluster/dist/MarkerCluster.Default.css ./assets/vendor/leaflet-markercluster/"
 	},
 	"devDependencies": {
-		"@playwright/test": "^1.64.0",
+		"@playwright/test": "^1.66.1",
 		"@wordpress/block-editor": "^18.1.0",
 		"@wordpress/scripts": "^36.1.0",
 		"leaflet.markercluster": "^1.5.3",
-		"vite": "^8.3.4",
-		"vitest": "^5.0.5"
+		"vite": "^8.4.6",
+		"vitest": "^5.1.2"
 	},
 	"overrides": {
-		"serialize-javascript": "7.0.7",
+		"serialize-javascript": "7.1.6",
 		"webpack-dev-server": "5.2.6",
 		"markdownlint-cli": {
 			".": "0.49.1",
@@ -37,13 +37,10 @@
 		},
 		"@sentry/node": {
 			"minimatch": "9.0.9"
-		},
-		"@typescript-eslint/typescript-estree": {
-			"minimatch": "9.0.9"
 		}
 	},
 	"dependencies": {
-		"@raruto/leaflet-gesture-handling": "^1.4.4",
+		"@raruto/leaflet-gesture-handling": "^1.6.3",
 		"leaflet": "^1.9.4",
 		"react-device-detect": "^2.2.3",
 		"react-leaflet": "^4.2.1"
